@@ -810,10 +810,7 @@
  let currentStep = 1;
 
  // â”€â”€ AIRTABLE CONFIG â”€â”€
- const AT_TOKEN = 'patrM9uBS7gCfle7v.edefa4fc1743c9ed66bd5b9662583d8b0a02129dccdb132f0c6e618dcbd733bc';
- const AT_BASE = 'appL7Qz9hxgVi6bxk';
- const AT_TABLE = 'Bookings';
- const AT_URL = 'https://api.airtable.com/v0/' + AT_BASE + '/' + AT_TABLE;
+ const BOOKINGS_API = '/.netlify/functions/bookings';
 
  function getCurrentMonth() {
  const now = new Date();
@@ -822,36 +819,31 @@
 
  // Look up existing bookings for this member this month
  async function fetchMemberBookings(email, plan) {
+ const none = { daysUsed: 0, weekendUsed: 0, bookedDates: [] };
  try {
- const filter = encodeURIComponent("AND({Email}='" + email + "',{Month}='" + getCurrentMonth() + "',{Plan}='" + plan + "')");
- const res = await fetch(AT_URL + '?filterByFormula=' + filter, {
- headers: { 'Authorization': 'Bearer ' + AT_TOKEN }
+ const res = await fetch(BOOKINGS_API, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json' },
+ body: JSON.stringify({ action: 'lookup', email: email, plan: plan })
  });
- const data = await res.json();
- if (!data.records || data.records.length === 0) return { daysUsed: 0, weekendUsed: 0, bookedDates: [] };
- let totalDays = 0, totalWeekend = 0, allDates = [];
- data.records.forEach(r => {
- totalDays += (r.fields['Days Used'] || 0);
- totalWeekend += (r.fields['Weekend Days'] || 0);
- const dates = (r.fields['Dates Booked'] || '').split(',').map(d => d.trim()).filter(Boolean);
- allDates = allDates.concat(dates);
- });
- return { daysUsed: totalDays, weekendUsed: totalWeekend, bookedDates: allDates };
+ if (!res.ok) return none;
+ return await res.json();
  } catch(e) {
- console.warn('Airtable fetch error:', e);
- return { daysUsed: 0, weekendUsed: 0, bookedDates: [] };
+ console.warn('Booking lookup error:', e);
+ return none;
  }
  }
 
- // Save booking to Airtable
+ // Save booking
  async function saveBookingToAirtable(fields) {
  try {
- await fetch(AT_URL, {
+ const res = await fetch(BOOKINGS_API, {
  method: 'POST',
- headers: { 'Authorization': 'Bearer ' + AT_TOKEN, 'Content-Type': 'application/json' },
- body: JSON.stringify({ fields })
+ headers: { 'Content-Type': 'application/json' },
+ body: JSON.stringify({ action: 'save', fields: fields })
  });
- } catch(e) { console.warn('Airtable save error:', e); }
+ if (!res.ok) console.warn('Booking save failed:', res.status);
+ } catch(e) { console.warn('Booking save error:', e); }
  }
 
  // Cache member data after lookup
