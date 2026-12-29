@@ -13,6 +13,9 @@ const reply = (statusCode, body) => ({
   body: JSON.stringify(body)
 });
 const text = (v, max) => String(v == null ? '' : v).slice(0, max);
+const splitDates = v => String(v || '').split(/,(?= *[A-Z])/).map(d => d.trim()).filter(Boolean);
+// The Bookings table has no weekend column, so Fridays and Saturdays are counted from the dates.
+const weekendCount = dates => dates.filter(d => [5, 6].includes(new Date(d).getDay())).length;
 const monthNow = () => new Date().toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'America/New_York' });
 
 exports.handler = async (event) => {
@@ -36,9 +39,9 @@ exports.handler = async (event) => {
       const out = { daysUsed: 0, weekendUsed: 0, bookedDates: [] };
       for (const r of (await res.json()).records || []) {
         out.daysUsed += r.fields['Days Used'] || 0;
-        out.weekendUsed += r.fields['Weekend Days'] || 0;
-        out.bookedDates.push(...String(r.fields['Dates Booked'] || '').split(/,(?= *[A-Z])/).map(d => d.trim()).filter(Boolean));
+        out.bookedDates.push(...splitDates(r.fields['Dates Booked']));
       }
+      out.weekendUsed = weekendCount(out.bookedDates);
       return reply(200, out);
     }
 
@@ -55,7 +58,6 @@ exports.handler = async (event) => {
         'Dates Booked': text(src['Dates Booked'], 500),
         'Month': monthNow(),
         'Days Used': days,
-        'Weekend Days': weekend,
         'Confirmation #': text(src['Confirmation #'], 20),
         'Submitted': new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })
       };
