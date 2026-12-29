@@ -14,6 +14,7 @@
  :root {
  --gold: #F5E642;
  --gold-light: #FFF176;
+ --gold-ink: #826600;
  --black: #FFFFFF;
  --charcoal: #F5F5F5;
  --dark: #EFEFEF;
@@ -39,23 +40,25 @@
  nav {
  position: fixed; top: 0; width: 100%; z-index: 999;
  padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center;
- background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+ background: rgba(255,255,255,0.97); border-bottom: 1px solid #e5e5e5;
  backdrop-filter: blur(4px);
  }
- .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); letter-spacing: 0.02em; text-decoration: none; }
+ .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold-ink); letter-spacing: 0.02em; text-decoration: none; }
  .logo span { color: var(--white); }
- nav a.cta-nav { background: var(--gold); color: var(--black); padding: 0.6rem 1.4rem; border-radius: 2px; font-weight: 600; font-size: 0.85rem; text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: background 0.2s; }
+ nav a.cta-nav { background: var(--gold); color: var(--white); padding: 0.6rem 1.4rem; border-radius: 2px; font-weight: 600; font-size: 0.85rem; text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: background 0.2s; }
  nav a.cta-nav:hover { background: var(--gold-light); }
- nav a.cta-nav-owner { background: transparent; color: var(--gold); padding: 0.6rem 1.4rem; border-radius: 2px; border: 1px solid var(--gold); font-weight: 600; font-size: 0.85rem; text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: all 0.2s; cursor: pointer; }
- nav a.cta-nav-owner:hover { background: var(--gold); color: var(--black); }
+ nav a.cta-nav.cta-trial { background: #107A35; color: #fff; }
+ nav a.cta-nav.cta-trial:hover { background: #0C5F29; }
+ nav a.cta-nav-owner { background: transparent; color: var(--gold-ink); padding: 0.6rem 1.4rem; border-radius: 2px; border: 1px solid var(--gold-ink); font-weight: 600; font-size: 0.85rem; text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: all 0.2s; cursor: pointer; }
+ nav a.cta-nav-owner:hover { background: var(--gold); color: var(--white); }
  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center; padding: 1.5rem; backdrop-filter: blur(4px); }
  .modal-overlay.open { display: flex; animation: fadeUp 0.3s ease both; }
  .modal-box { background: #f2f2f2; border: 1px solid rgba(245,230,66,0.25); border-radius: 6px; padding: 1.5rem 2rem; max-width: 620px; width: 100%; position: relative; max-height: 95vh; overflow-y: auto; }
  .modal-close { position: absolute; top: 1.25rem; right: 1.5rem; background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; line-height: 1; transition: color 0.2s; }
  .modal-close:hover { color: var(--white); }
- .modal-badge { display: inline-block; background: rgba(245,230,66,0.1); border: 1px solid rgba(245,230,66,0.3); color: var(--gold); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 0.6rem; }
+ .modal-badge { display: inline-block; background: rgba(245,230,66,0.1); border: 1px solid rgba(245,230,66,0.3); color: var(--gold-ink); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 0.6rem; }
  .modal-box h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; line-height: 1.15; margin-bottom: 0.4rem; }
- .modal-box h2 em { font-style: italic; color: var(--gold); }
+ .modal-box h2 em { font-style: italic; color: var(--gold-ink); }
  .modal-box p { color: var(--muted); font-size: 0.85rem; line-height: 1.5; margin-bottom: 0.6rem; }
  .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.75rem; }
  .modal-field { display: flex; flex-direction: column; gap: 0.4rem; }
@@ -64,7 +67,7 @@
  .modal-field input, .modal-field select { background: #FFFFFF; border: 1px solid #ccc; border-radius: 2px; color: #000000; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; padding: 0.55rem 0.8rem; width: 100%; outline: none; transition: border-color 0.2s; -webkit-appearance: none; }
  .modal-field input:focus, .modal-field select:focus { border-color: var(--gold); background: #FFFFFF !important; color: #000000 !important; } .modal-field input::placeholder { color: #999; }
  .modal-field select option { background: #F9F9F9; }
- .modal-submit { width: 100%; background: var(--gold); color: var(--black); border: none; padding: 0.75rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border-radius: 2px; cursor: pointer; transition: all 0.25s; margin-top: 0.4rem; }
+ .modal-submit { width: 100%; background: var(--gold); color: var(--white); border: none; padding: 0.75rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border-radius: 2px; cursor: pointer; transition: all 0.25s; margin-top: 0.4rem; }
  .modal-submit:hover { background: var(--gold-light); box-shadow: 0 6px 20px rgba(245,230,66,0.3); }
  .modal-success { text-align: center; padding: 2rem 0 1rem; display: none; }
  .modal-success .icon { font-size: 2.5rem; margin-bottom: 1rem; }
@@ -74,7 +77,7 @@
  .owner-banner.visible { opacity: 1; }
  .owner-banner-text strong { display: block; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
  .owner-banner-text span { font-size: 0.82rem; color: var(--muted); }
- .btn-owner { background: var(--gold); color: var(--black); padding: 0.8rem 1.8rem; font-weight: 700; font-size: 0.85rem; border: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; transition: all 0.25s; white-space: nowrap; font-family: 'DM Sans', sans-serif; }
+ .btn-owner { background: var(--gold); color: var(--white); padding: 0.8rem 1.8rem; font-weight: 700; font-size: 0.85rem; border: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; transition: all 0.25s; white-space: nowrap; font-family: 'DM Sans', sans-serif; }
  .btn-owner:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,230,66,0.3); }
  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 8rem 3rem 4rem; position: relative; overflow: hidden; }
  .hero::after { content: ''; position: absolute; right: -10%; top: 0; width: 65%; height: 100%; background: radial-gradient(ellipse at 70% 50%, rgba(29,185,84,0.07) 0%, transparent 70%); pointer-events: none; }
@@ -82,22 +85,22 @@
  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 8vw, 7.5rem); font-weight: 900; line-height: 1.0; max-width: 820px; animation: fadeUp 0.8s 0.15s ease both; }
- .hero h1 em { font-style: italic; color: var(--gold); }
- .hero p { font-size: 1.2rem; color: #999; max-width: 500px; line-height: 1.7; margin: 1.5rem 0 2.5rem; font-weight: 300; animation: fadeUp 0.8s 0.3s ease both; }
+ .hero h1 em { font-style: italic; color: var(--gold-ink); }
+ .hero p { font-size: 1.2rem; color: #555; max-width: 500px; line-height: 1.7; margin: 1.5rem 0 2.5rem; font-weight: 300; animation: fadeUp 0.8s 0.3s ease both; }
  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.8s 0.45s ease both; }
  .btn-primary { background: var(--green); color: var(--white); padding: 1rem 2.5rem; font-weight: 700; font-size: 1rem; text-decoration: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.06em; transition: all 0.25s; display: inline-block; }
  .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(29,185,84,0.35); }
- .btn-ghost { background: transparent; color: var(--white); padding: 1rem 2.5rem; font-weight: 500; font-size: 1rem; text-decoration: none; border-radius: 2px; border: 1px solid rgba(255,255,255,0.2); text-transform: uppercase; letter-spacing: 0.06em; transition: all 0.25s; display: inline-block; }
+ .btn-ghost { background: transparent; color: var(--white); padding: 1rem 2.5rem; font-weight: 500; font-size: 1rem; text-decoration: none; border-radius: 2px; border: 1px solid #999; text-transform: uppercase; letter-spacing: 0.06em; transition: all 0.25s; display: inline-block; }
  .btn-ghost:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
  .scroll-line { position: absolute; bottom: 2rem; left: 3rem; display: flex; align-items: center; gap: 1rem; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; animation: fadeUp 1s 0.8s ease both; }
  .scroll-line::before { content: ''; width: 50px; height: 1px; background: var(--muted); }
  .stats-bar { background: var(--charcoal); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 2.5rem 3rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
- .stat-item strong { display: block; font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); font-weight: 700; line-height: 1; }
+ .stat-item strong { display: block; font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold-ink); font-weight: 700; line-height: 1; }
  .stat-item span { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.4rem; display: block; }
  section { padding: 7rem 3rem; max-width: 1200px; margin: 0 auto; }
  .section-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); font-weight: 600; margin-bottom: 1rem; }
  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 700; line-height: 1.15; max-width: 600px; margin-bottom: 1.5rem; }
- .section-title em { font-style: italic; color: var(--gold); }
+ .section-title em { font-style: italic; color: var(--gold-ink); }
  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; margin-top: 4rem; }
  .step { position: relative; padding-left: 1.5rem; border-left: 2px solid rgba(29,185,84,0.2); transition: border-color 0.3s; }
  .step:hover { border-color: var(--green); }
@@ -111,16 +114,18 @@
  .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 900px; margin: 0 auto; }
  .pricing-card { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 4px; padding: 3rem 2.5rem; position: relative; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; overflow: hidden; }
  .pricing-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,0.5); border-color: rgba(29,185,84,0.4); }
- .pricing-card.featured { border-color: #888; background: linear-gradient(135deg, #6b6b6b 0%, #7a7a7a 100%); }
+ .pricing-card.featured { border-color: #888; background: linear-gradient(135deg, #5c5c5c 0%, #6b6b6b 100%); }
+ .pricing-card.featured .plan-name, .pricing-card.featured .plan-price, .pricing-card.featured .plan-period, .pricing-card.featured .plan-features li { color: #fff; }
+ .pricing-card.featured .plan-days { color: #FFF3A0; }
  .pricing-card.featured::before { content: 'MOST POPULAR'; position: absolute; top: 1.5rem; right: 1.5rem; background: var(--green); color: var(--white); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; padding: 0.3rem 0.7rem; border-radius: 2px; }
  .plan-name { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); font-weight: 600; margin-bottom: 0.75rem; }
  .plan-price { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; line-height: 1; color: var(--white); }
  .plan-price sup { font-size: 1.5rem; vertical-align: super; font-family: 'DM Sans', sans-serif; font-weight: 400; }
  .plan-period { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; margin-bottom: 0.25rem; }
- .plan-days { font-size: 0.9rem; color: var(--gold); font-weight: 600; margin-bottom: 1.5rem; }
+ .plan-days { font-size: 0.9rem; color: var(--gold-ink); font-weight: 600; margin-bottom: 1.5rem; }
  .plan-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 1.5rem 0; }
  .plan-features { list-style: none; margin-bottom: 2.5rem; }
- .plan-features li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.9rem; color: #ccc; padding: 0.5rem 0; line-height: 1.5; }
+ .plan-features li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.9rem; color: #444; padding: 0.5rem 0; line-height: 1.5; }
  .plan-features li::before { content: '\2713'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
  .plan-cta { display: block; text-align: center; padding: 1rem; font-weight: 700; font-size: 0.9rem; text-decoration: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.06em; transition: all 0.25s; }
  .plan-cta.gold { background: var(--green); color: var(--white); }
@@ -131,7 +136,7 @@
  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
  .testimonial-card { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); padding: 2rem; border-radius: 4px; transition: border-color 0.3s; }
  .testimonial-card:hover { border-color: rgba(201,168,76,0.3); }
- .stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+ .stars { color: var(--gold-ink); font-size: 0.85rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
  .testimonial-card p { font-size: 0.92rem; color: #bbb; line-height: 1.7; font-style: italic; margin-bottom: 1.5rem; }
  .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
  .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--gold) 0%, #8B6914 100%); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: var(--black); flex-shrink: 0; }
@@ -141,17 +146,17 @@
  .location-strip h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; }
  .location-strip p { color: var(--muted); font-size: 0.9rem; }
  .states-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
- .state-tag { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25); color: var(--gold); font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 2px; letter-spacing: 0.05em; text-transform: uppercase; }
+ .state-tag { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25); color: var(--gold-ink); font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 2px; letter-spacing: 0.05em; text-transform: uppercase; }
  .faq-list { margin-top: 4rem; display: flex; flex-direction: column; gap: 0; max-width: 750px; }
  .faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
  .faq-question { width: 100%; background: none; border: none; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; text-align: left; padding: 1.5rem 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; transition: color 0.2s; }
- .faq-question:hover { color: var(--gold); }
- .faq-icon { color: var(--gold); font-size: 1.2rem; transition: transform 0.3s; flex-shrink: 0; }
+ .faq-question:hover { color: var(--gold-ink); }
+ .faq-icon { color: var(--gold-ink); font-size: 1.2rem; transition: transform 0.3s; flex-shrink: 0; }
  .faq-answer { font-size: 0.92rem; color: var(--muted); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; padding-bottom: 0; }
- .faq-item.open .faq-answer { max-height: 200px; padding-bottom: 1.5rem; }
+ .faq-item.open .faq-answer { max-height: 500px; padding-bottom: 1.5rem; }
  .faq-item.open .faq-icon { transform: rotate(45deg); }
  .cta-band { background: var(--gold); padding: 5rem 3rem; text-align: center; }
- .cta-band h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; color: var(--black); margin-bottom: 1rem; line-height: 1.1; }
+ .cta-band h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; color: var(--white); margin-bottom: 1rem; line-height: 1.1; }
  .cta-band p { color: rgba(0,0,0,0.65); font-size: 1.05rem; margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
  .btn-dark { background: var(--black); color: var(--white); padding: 1rem 3rem; font-weight: 700; font-size: 1rem; text-decoration: none; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.06em; transition: all 0.25s; display: inline-block; }
  .btn-dark:hover { background: #222; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
@@ -159,7 +164,7 @@
  footer .logo { font-size: 1.1rem; }
  footer p { color: var(--muted); font-size: 0.8rem; }
  footer a { color: var(--muted); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
- footer a:hover { color: var(--gold); }
+ footer a:hover { color: var(--gold-ink); }
  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
  .fade-in.visible { opacity: 1; transform: translateY(0); }
@@ -168,7 +173,7 @@
  .reserve-steps { display: flex; gap: 0; margin-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
  .rstep { flex: 1; text-align: center; padding: 1rem 0.5rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; position: relative; cursor: default; transition: color 0.3s; }
  .rstep::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s; }
- .rstep.active { color: var(--gold); }
+ .rstep.active { color: var(--gold-ink); }
  .rstep.active::after { transform: scaleX(1); }
  .rstep.done { color: #666; }
  .rform-panel { display: none; }
@@ -181,9 +186,9 @@
  .rfield input:focus, .rfield select:focus, .rfield textarea:focus { border-color: var(--gold); background: #FFFFFF !important; color: #000000 !important; } .rfield input::placeholder, .rfield textarea::placeholder { color: #999; }
  .rfield select option { background: #F9F9F9; }
  .date-slots { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.25rem; }
- .date-slot { background: #F9F9F9; border: 1px solid rgba(255,255,255,0.1); border-radius: 2px; color: #aaa; font-size: 0.82rem; font-weight: 500; padding: 0.55rem 1rem; cursor: pointer; transition: all 0.2s; user-select: none; white-space: nowrap; }
- .date-slot:hover { border-color: var(--gold); color: var(--gold); }
- .date-slot.selected { background: rgba(201,168,76,0.15); border-color: var(--gold); color: var(--gold); font-weight: 700; }
+ .date-slot { background: #F9F9F9; border: 1px solid rgba(255,255,255,0.1); border-radius: 2px; color: #444; font-size: 0.82rem; font-weight: 500; padding: 0.55rem 1rem; cursor: pointer; transition: all 0.2s; user-select: none; white-space: nowrap; }
+ .date-slot:hover { border-color: var(--gold); color: var(--gold-ink); }
+ .date-slot.selected { background: rgba(201,168,76,0.15); border-color: var(--gold); color: var(--gold-ink); font-weight: 700; }
  .date-slot.weekend { border-left: 3px solid var(--gold); }
  .date-slot.disabled { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
  .slots-legend { display: flex; gap: 1.5rem; margin-bottom: 0.75rem; font-size: 0.75rem; color: var(--muted); }
@@ -192,11 +197,11 @@
  .legend-dot.gold { background: var(--gold); }
  .legend-dot.grey { background: #444; }
  .quota-bar { background: #F9F9F9; border: 1px solid rgba(201,168,76,0.2); border-radius: 2px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; }
- .quota-bar strong { color: var(--gold); }
+ .quota-bar strong { color: var(--gold-ink); }
  .rform-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2.5rem; gap: 1rem; }
  .btn-rback { background: transparent; border: 1px solid rgba(255,255,255,0.15); color: var(--muted); padding: 0.85rem 2rem; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; transition: all 0.2s; }
- .btn-rback:hover { border-color: var(--gold); color: var(--gold); }
- .btn-rnext { background: var(--gold); border: none; color: var(--black); padding: 0.85rem 2.5rem; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; gap: 0.5rem; }
+ .btn-rback:hover { border-color: var(--gold); color: var(--gold-ink); }
+ .btn-rnext { background: var(--gold); border: none; color: var(--white); padding: 0.85rem 2.5rem; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; gap: 0.5rem; }
  .btn-rnext:hover { background: var(--gold-light); box-shadow: 0 6px 20px rgba(201,168,76,0.35); }
  .btn-rnext:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
  .spinner { width: 16px; height: 16px; border: 2px solid rgba(0,0,0,0.2); border-top-color: var(--black); border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
@@ -212,7 +217,7 @@
  .success-icon { width: 80px; height: 80px; background: rgba(201,168,76,0.15); border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; font-size: 2rem; }
  .reserve-success h3 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem; }
  .reserve-success p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 420px; margin: 0 auto 2rem; }
- .reserve-success .conf-num { display: inline-block; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); color: var(--gold); font-weight: 700; font-size: 1rem; padding: 0.5rem 1.5rem; border-radius: 2px; letter-spacing: 0.1em; margin-bottom: 2rem; }
+ .reserve-success .conf-num { display: inline-block; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); color: var(--gold-ink); font-weight: 700; font-size: 1rem; padding: 0.5rem 1.5rem; border-radius: 2px; letter-spacing: 0.1em; margin-bottom: 2rem; }
  .error-msg { background: rgba(220,38,38,0.1); border: 1px solid rgba(220,38,38,0.3); color: #fca5a5; font-size: 0.85rem; padding: 0.75rem 1rem; border-radius: 2px; margin-top: 1rem; display: none; }
  @media (max-width: 768px) {
  .rform-grid { grid-template-columns: 1fr; }
@@ -230,6 +235,15 @@
  footer { flex-direction: column; text-align: center; }
  .cta-band { padding: 4rem 1.5rem; }
  }
+ @media (max-width: 1150px) {
+ nav { position: absolute; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1rem 1.5rem; }
+ nav > div { flex-wrap: wrap; gap: 0.5rem !important; }
+ nav a.cta-nav, nav a.cta-nav-owner { padding: 0.5rem 0.8rem; font-size: 0.72rem; }
+ nav a.cta-trial { order: -2; }
+ nav a.cta-nav[href="#pricing"] { order: -1; }
+ .hero { padding-top: 11rem; }
+ }
+ @media (max-width: 500px) { .hero { padding-top: 14rem; } }
 </style>
 </head>
 <body>
@@ -239,8 +253,9 @@
  <div style="display:flex;gap:1rem;align-items:center;">
  <a href="https://www.suitesubscription.com/students" class="cta-nav-owner">Beauty Students</a>
  <a onclick="openOwnerModal()" class="cta-nav-owner">List Your Suite</a>
- <a href="#reserve" class="cta-nav" style="background:transparent;border:1px solid var(--gold);color:var(--gold);">Reserve a Suite</a>
+ <a href="#reserve" class="cta-nav" style="background:transparent;border:1px solid var(--gold-ink);color:var(--gold-ink);">Reserve a Suite</a>
  <a href="#pricing" class="cta-nav">Join Now</a>
+ <a href="#contact" class="cta-nav cta-trial" onclick="startTrial()">Try a Day for $50</a>
  </div>
 </nav>
 
@@ -249,9 +264,10 @@
  <h1>Your Salon<br>Suite. <em>Monthly.</em><br>No Weekly Stress.</h1>
  <p>Whether you're just starting out, building your clientele, or not ready to commit to a full weekly suite - SuiteSubscription was made for you. Get access to a premium salon suite on your terms, pay monthly, and grow your business at your own pace. No long-term pressure. Just your craft, your clients, and your schedule.</p>
  <p style="font-size:1.05rem;color:#1DB954;font-weight:600;max-width:520px;margin:-1rem 0 2rem;line-height:1.6;">Gain access to multiple salon suite locations in your city - all with one subscription.</p>
- <p style="font-size:1.05rem;color:#F5E642;font-weight:600;max-width:520px;margin:-1rem 0 2rem;line-height:1.6;">All suites come fully equipped - walk in, serve your clients, and keep every dollar.</p>
+ <p style="font-size:1.05rem;color:var(--gold-ink);font-weight:600;max-width:520px;margin:-1rem 0 2rem;line-height:1.6;">All suites come fully equipped - walk in, serve your clients, and keep every dollar.</p>
  <div class="hero-ctas">
- <a href="#pricing" class="btn-primary">Choose Your Plan</a>
+ <a href="#contact" class="btn-primary" onclick="startTrial()">Try a Day for $50</a>
+ <a href="#pricing" class="btn-ghost">Choose Your Plan</a>
  <a href="#how" class="btn-ghost">How It Works</a>
  </div>
  <div class="scroll-line">Scroll to explore</div>
@@ -421,7 +437,7 @@
  </div>
  <div class="location-strip fade-in">
  <div>
- <h3>Launching Across the <em style="color:var(--gold);font-style:italic;">Southeast.</em></h3>
+ <h3>Launching Across the <em style="color:var(--gold-ink);font-style:italic;">Southeast.</em></h3>
  <p>SuiteSubscription is rolling out across the Southeast US - starting strong with Georgia and expanding fast.</p>
  <div class="states-list">
  <span class="state-tag">Georgia - Live</span>
@@ -473,7 +489,7 @@
  </div>
  <div class="faq-item fade-in">
  <button class="faq-question" onclick="toggleFaq(this)">Where are the locations?<span class="faq-icon">+</span></button>
- <div class="faq-answer">We're launching in Georgia first - with suites in the Atlanta Metro area including College Park and Riverdale. Expansion to Tennessee, North Carolina, Florida, and more is planned in the next 90 days.</div>
+ <div class="faq-answer">We're launching in Georgia first - with suites in the Atlanta Metro area including College Park and Riverdale, plus Macon, with availability starting January 2027. Expansion to Tennessee, North Carolina, Florida, and more is planned in the next 90 days.</div>
  </div>
  <div class="faq-item fade-in">
  <button class="faq-question" onclick="toggleFaq(this)">Can I roll over unused days?<span class="faq-icon">+</span></button>
@@ -720,6 +736,11 @@
  <h2 class="section-title fade-in">Get in <em>Touch</em></h2>
  <p style="color:var(--muted);font-size:1rem;line-height:1.7;margin-bottom:3rem;" class="fade-in">Have a question? We'd love to hear from you. Fill out the form below and we'll get back to you within 24 hours.</p>
 
+ <div style="background:#fff;border:1px solid #107A35;border-radius:4px;padding:1.25rem 1.5rem;margin-bottom:2rem;">
+ <strong style="display:block;font-size:1.05rem;margin-bottom:0.3rem;">Try a day for $50</strong>
+ <span style="color:var(--muted);font-size:0.92rem;line-height:1.6;">One trial suite day for $50, credited to your first month when you join. Subject to availability. Send the form below to ask for a day.</span>
+ </div>
+
  <div id="contact-form-wrap">
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;">
  <div class="rfield"><label>First Name</label><input type="text" id="c-fname" placeholder="First Name" /></div>
@@ -731,6 +752,7 @@
  <select id="c-subject">
  <option value="">-- Select a subject --</option>
  <option value="General Question">General Question</option>
+ <option value="$50 Trial Day">$50 Trial Day</option>
  <option value="Membership Inquiry">Membership Inquiry</option>
  <option value="Suite Owner Inquiry">Suite Owner Inquiry</option>
  <option value="Billing Question">Billing Question</option>
@@ -748,7 +770,7 @@
  <div id="contact-success" style="display:none;text-align:center;padding:3rem 0;">
  <div class="success-icon" style="margin:0 auto 1.5rem;">&#10003;</div>
  <h3 style="font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:0.5rem;">Message Sent!</h3>
- <p style="color:var(--muted);">Thanks for reaching out. We'll get back to you within 24 hours at <strong style="color:var(--gold);">info@suitesubscription.com</strong>.</p>
+ <p style="color:var(--muted);">Thanks for reaching out. We'll get back to you within 24 hours at <strong style="color:var(--gold-ink);">info@suitesubscription.com</strong>.</p>
  </div>
  </div>
 </div>
@@ -1145,6 +1167,12 @@
  document.getElementById('owner-form-wrap').style.display = 'none';
  document.getElementById('owner-success').style.display = 'block';
  setTimeout(closeOwnerModal, 4000);
+ }
+
+ function startTrial() {
+ document.getElementById('c-subject').value = '$50 Trial Day';
+ const msg = document.getElementById('c-message');
+ if (!msg.value.trim()) msg.value = "I'd like to try a suite day for $50.\nCity: \nPreferred date: ";
  }
 
  async function submitContact() {
